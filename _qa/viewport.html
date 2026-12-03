@@ -15,7 +15,12 @@
 </style>
 </head>
 <body>
-  <div class="dev"><b>PC · 1280×800</b><iframe id="desk" src="/yeongcheon-airforce/?qa=1"></iframe></div>
-  <div class="dev"><b>iPhone · 390×844</b><iframe id="mob" src="/yeongcheon-airforce/?qa=1"></iframe></div>
+  <div class="dev"><b>PC · 1280×800</b><iframe id="desk"></iframe></div>
+  <div class="dev"><b>iPhone · 390×844</b><iframe id="mob"></iframe></div>
+  <script>
+    var q = '?qa=' + Date.now();
+    document.getElementById('desk').src = '/yeongcheon-airforce/' + q;
+    document.getElementById('mob').src = '/yeongcheon-airforce/' + q;
+  </script>
 </body>
 </html>
