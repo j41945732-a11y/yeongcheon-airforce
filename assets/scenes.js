@@ -881,12 +881,6 @@
     } else if (o.weather === 'fog') {
       ctx.fillStyle = 'rgba(210,225,235,.10)';
       ctx.fillRect(0, 100, W, 80);
-    } else if (o.weather === 'clear' && (o.phase === 'day' || o.phase === 'dusk')) {
-      // 새
-      const bx = ((t / 60) % (W + 60)) - 30;
-      ctx.fillStyle = 'rgba(30,40,50,.5)';
-      ctx.fillRect(bx, 46, 4, 1); ctx.fillRect(bx + 1, 45, 2, 1);
-      ctx.fillRect(bx + 8, 52, 3, 1);
     }
   }
 
