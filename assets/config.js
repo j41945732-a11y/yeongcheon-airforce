@@ -47,4 +47,23 @@ window.AFCONF = {
   EVENT_LABEL: { training: '훈련', special_training: '특별 훈련', unit_mission: '부대 임무',
                  weekly: '주간 이벤트', promotion_exam: '진급 시험', custom: '특별 이벤트' },
   PHASE_LABEL: { dawn: '새벽', day: '낮', dusk: '노을', night: '밤' },
+
+  /* ── v3 ─────────────────────────────────────────── */
+  // 8종 랭킹: 키 · 이름 · 값 표기 · 한 줄 안내
+  RANK_CATS: [
+    { key: 'level',          name: '레벨',      unit: 'Lv',  hint: '캐릭터 레벨이 높은 순서' },
+    { key: 'rank',           name: '계급',      unit: '',    hint: '계급이 높은 순서' },
+    { key: 'power',          name: '능력치',    unit: '합',  hint: '5개 능력치 합계' },
+    { key: 'weekly_xp',      name: '주간 성장',  unit: 'XP',  hint: '이번 주에 얻은 경험치' },
+    { key: 'weekly_stamina', name: '체력 성장',  unit: '',    hint: '이번 주에 오른 체력' },
+    { key: 'weekly_actions', name: '훈련 참여',  unit: '회',  hint: '이번 주 수동 활동 횟수' },
+    { key: 'credits',        name: '게임 머니',  unit: '원',  hint: '보유 자금' },
+    { key: 'weekly_events',  name: '이벤트',    unit: 'pt',  hint: '이번 주 이벤트 참여·기여 점수' },
+  ],
+
+  STATUS_LABEL: { active: '진행 중', scheduled: '예정', ended: '종료', completed: '달성' },
+  GOAL_LABEL: { actions: '부대원 활동', xp: '부대 경험치', stamina: '체력 성장', event_participants: '참여 인원', none: '공동 목표' },
+  COND_LABEL: { none: '조건 없음', min_level: '레벨 이상', min_rank: '계급 이상', min_actions: '활동 횟수 이상', target_student: '지정 부대원' },
+  IMPORTANCE_LABEL: { normal: '일반', important: '중요', urgent: '긴급' },
+  STAT_LABEL: { stamina: '체력', mental: '정신력', drill: '훈련 숙련도', knowledge: '군사지식', leadership: '리더십' },
 };
