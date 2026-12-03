@@ -32,21 +32,24 @@
   }
 
   // 태극 문양 (9×9 명시 패턴 — 픽셀 단위에서도 확실히 읽히도록)
+  // 태극 문양 (11×11 원형 — 위 빨강 / 아래 파랑, 4괘와 함께 태극기로 읽히도록)
   const TAE = [
+    '...RRR...',
     '..RRRRR..',
     '.RRRRRRR.',
     'RRRRRRRRR',
-    'RRRRRRBBB',
-    'BBBRRRBBB',
-    'BBBRRRRRR',
+    'RRRRRRRRR',
+    'RRRRRRRRR',
+    'BBBBBBBBB',
     'BBBBBBBBB',
     '.BBBBBBB.',
     '..BBBBB..',
+    '...BBB...',
   ];
 
   function flagKR(c, x, y, w, h) {
     r(c, x, y, w, h, '#f6f6f0');
-    const tx = x + Math.round((w - 9) / 2), ty = y + Math.round((h - 9) / 2);
+    const tx = x + Math.round((w - 11) / 2), ty = y + Math.round((h - 11) / 2);
     TAE.forEach((row, ry) => {
       for (let rx = 0; rx < row.length; rx++) {
         const ch = row[rx];
