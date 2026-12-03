@@ -340,7 +340,7 @@ em{font-style:normal}
 .cmd-log time{color:var(--ink3); margin-right:5px}
 
 /* ══════════════════════ RESPONSIVE ══════════════════════ */
-.mobile-quick{display:none; flex-direction:column; gap:6px}
+.mobile-quick{display:flex; flex-direction:column; gap:6px}
 .mobile-quick .mq-top{display:grid; grid-template-columns:1.2fr 1fr; gap:6px}
 .mobile-quick .mq-card{background:var(--panel); border:2px solid var(--line); padding:6px 8px; min-width:0}
 .mobile-quick .mq-card .t{font-size:9.5px; color:var(--ink3); display:flex; justify-content:space-between; gap:4px}
@@ -358,7 +358,9 @@ em{font-style:normal}
   .brand-list{display:none}
   .brand-stats{margin:14px 0 10px}
   .game-main{grid-template-columns:1fr; padding:8px; gap:8px}
-  .side{display:none}
+  .side{display:flex}
+  .side #side-me{display:none}
+  .side #side-rank{display:none}
   .stage{max-height:none}
 }
 @media (max-width:600px){

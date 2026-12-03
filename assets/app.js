@@ -310,6 +310,8 @@
       `<div class="kv"><span>자리</span><b>${esc(zoneName(slot.zone))}</b></div>` +
       `<div class="kv"><span>날씨</span><b>${esc(S.state.weather.icon + ' ' + S.state.weather.label + ' ' + S.state.weather.temp_c + '°')}</b></div>` +
       `<div class="kv"><span>오늘 활동</span><b>${me.daily_actions} / ${me.daily_action_cap}회</b></div>`;
+    const rankRows = (S.state.ranking || []).slice(0, 5).map(r => `<div class="kv"><span>${r.position}. ${esc(r.nickname)}${r.is_me ? ' (나)' : ''}</span><b>${fmt(r.score)}</b></div>`).join('');
+    $('side-rank').innerHTML = `<h3>부대 랭킹 <span class="tiny">TOP 5</span></h3>${rankRows || '<div class="tiny">아직 순위가 없습니다.</div>'}`;
     const news = [];
     (S.state.announcements || []).slice(0, 2).forEach(a => news.push(`<div class="news-item"><i>📢</i><span>${esc(a.title)}</span></div>`));
     (S.state.logs || []).slice(0, 3).forEach(l => news.push(`<div class="news-item"><i>·</i><span>${esc(l.message)}</span></div>`));
