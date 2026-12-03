@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="naverbot" content="noindex, nofollow" />
+<meta name="theme-color" content="#081627" />
+<meta name="description" content="영천전자고 공군 부사관 부대 — 단톡방 부대원 전용 픽셀 육성 시뮬레이션" />
+<title>AF · 영천전자고 공군 부사관 부대</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b1d33'/%3E%3Ccircle cx='8' cy='8' r='6' fill='%237fc4e8'/%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%23e8c766'/%3E%3Crect x='7.2' y='1' width='1.6' height='4' fill='%230b1d33'/%3E%3Crect x='7.2' y='11' width='1.6' height='4' fill='%230b1d33'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/style.css?v=v1" />
+</head>
+<body>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<!-- ══════════════════════════ 로그인 / 입대 ══════════════════════════ -->
+<section id="auth" class="screen auth">
+  <div class="auth-sky"><canvas id="auth-canvas" width="320" height="180" aria-hidden="true"></canvas><div class="auth-sky-fade"></div></div>
+  <div class="auth-inner">
+    <div class="brand">
+      <div class="brand-top">
+        <div class="roundel"><span></span></div>
+        <div class="brand-code">ROKAF · YC<br><b>UNIT SIM</b></div>
+      </div>
+      <h1>영천전자고<br /><span>공군 부사관 부대</span></h1>
+      <p class="brand-sub">픽셀 군대 육성 시뮬레이션. 접속하지 않아도 부대는 계속 돌아갑니다.</p>
+      <div class="brand-stats" id="auth-stats">
+        <div><b>—</b><span>부대원</span></div>
+        <div><b>—</b><span>접속 중</span></div>
+        <div><b>—</b><span>평균 레벨</span></div>
+      </div>
+      <ul class="brand-list">
+        <li><i>1</i>5분마다 자동으로 훈련·월급·능력치가 쌓입니다</li>
+        <li><i>2</i>7개 구역을 픽셀 캐릭터로 직접 누비세요</li>
+        <li><i>3</i>계급장·군복·내 공간을 꾸미며 원사까지</li>
+      </ul>
+      <div class="brand-foot">단톡방 부대원 전용 · 검색 비공개</div>
+    </div>
+
+    <div class="auth-card">
+      <div class="tabs" id="auth-tabs" role="tablist">
+        <button class="tab active" data-tab="join" role="tab">입대 신청</button>
+        <button class="tab" data-tab="login" role="tab">로그인</button>
+      </div>
+
+      <form id="form-join" class="pane" autocomplete="off">
+        <div class="field-row">
+          <label class="field"><span>아이디</span><input id="join-username" maxlength="20" placeholder="영문·숫자 3~20자" required /></label>
+          <label class="field"><span>비밀번호</span><input id="join-password" type="password" maxlength="72" placeholder="4자 이상" required /></label>
+        </div>
+        <label class="field"><span>닉네임 <em>1~12자</em></span><input id="join-nickname" maxlength="12" placeholder="부대에서 불릴 이름" required /></label>
+
+        <div class="dress">
+          <div class="dress-stage">
+            <canvas id="preview" width="96" height="168"></canvas>
+            <div class="dress-tag">LIVE PREVIEW</div>
+          </div>
+          <div class="dress-opts" id="dress-options"></div>
+        </div>
+
+        <button class="btn primary wide" id="btn-join" type="submit">이대로 입대하기</button>
+        <p class="form-note" id="join-note">가입 즉시 훈련병 계급장이 지급됩니다.</p>
+      </form>
+
+      <form id="form-login" class="pane" autocomplete="off" hidden>
+        <label class="field"><span>아이디</span><input id="login-username" maxlength="20" placeholder="아이디" required /></label>
+        <label class="field"><span>비밀번호</span><input id="login-password" type="password" maxlength="72" placeholder="비밀번호" required /></label>
+        <button class="btn primary wide" type="submit">복귀 보고</button>
+        <p class="form-note" id="login-note">접속하지 않은 동안의 성장은 복귀 보고서로 정산됩니다.</p>
+      </form>
+
+      <button class="cmd-link" id="open-commander" type="button">
+        <span class="cmd-star">★</span> 선생님(지휘관) 로그인
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 게임 화면 ══════════════════════════ -->
+<section id="game" class="screen game" hidden>
+  <header class="hud">
+    <div class="hud-left">
+      <span class="hud-logo">AF</span>
+      <div class="hud-unit-wrap">
+        <div class="hud-unit" id="hud-unit">영천전자고 공군 부사관 부대</div>
+        <div class="hud-sub"><span id="hud-phase">…</span><i>·</i><span id="hud-slot">…</span></div>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-clock">
+        <span id="hud-weather">☀️ 맑음</span>
+        <strong id="hud-time">--:--</strong>
+      </div>
+      <button class="icon-btn" id="btn-map" title="부대 지도" aria-label="부대 지도">▦</button>
+      <button class="icon-btn" id="btn-logout" title="로그아웃" aria-label="로그아웃">⏻</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="stage-col">
+      <div class="stage" id="stage">
+        <canvas id="world" width="320" height="180" aria-label="부대 픽셀 화면"></canvas>
+        <div id="tags" class="tags"></div>
+        <div class="stage-top">
+          <div class="zone-chip"><b id="zone-name">생활관</b><em id="zone-desc">일과</em></div>
+          <div class="me-chip" id="me-chip"></div>
+        </div>
+        <div class="stage-bottom">
+          <button class="chip-btn" id="chip-map">▦ 부대 지도</button>
+          <button class="chip-btn" id="chip-room">⌂ 내 공간</button>
+        </div>
+      </div>
+      <div class="map-row" id="map-row"></div>
+      <div class="mobile-quick" id="mobile-quick"></div>
+    </div>
+
+    <aside class="side">
+      <div class="panel" id="side-me"></div>
+      <div class="panel" id="side-schedule"></div>
+      <div class="panel news" id="side-news"></div>
+    </aside>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav">
+    <button data-sheet="stats"><b>🪖</b><span>내 정보</span></button>
+    <button data-sheet="act"><b>💪</b><span>활동</span></button>
+    <button data-sheet="unit"><b>👥</b><span>부대</span></button>
+    <button data-sheet="shop"><b>🛒</b><span>상점</span></button>
+    <button data-sheet="mission"><b>🎖</b><span>임무</span></button>
+  </nav>
+</section>
+
+<!-- ══════════════════════════ 지휘관 모드 ══════════════════════════ -->
+<section id="commander" class="screen commander" hidden>
+  <header class="cmd-header">
+    <div class="cmd-title">
+      <span class="cmd-star">★</span>
+      <div><b>지휘관 모드</b><em id="cmd-who">선생님 계정</em></div>
+    </div>
+    <div class="cmd-actions">
+      <button class="btn small ghost" id="cmd-refresh">↻ 새로고침</button>
+      <button class="btn small ghost" id="cmd-logout">나가기</button>
+    </div>
+  </header>
+  <div class="cmd-body">
+    <div class="cmd-stats" id="cmd-stats"></div>
+    <div class="tabs cmd-tabs" id="cmd-tabs">
+      <button class="tab active" data-cmdtab="students">학생 명부</button>
+      <button class="tab" data-cmdtab="ops">부대 운영</button>
+      <button class="tab" data-cmdtab="notice">공지·이벤트</button>
+    </div>
+    <div id="cmd-content" class="cmd-content"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ 오버레이 ══════════════════════════ -->
+<div id="overlay" class="overlay" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="assets/config.js?v=v1"></script>
+<script src="assets/api.js?v=v1"></script>
+<script src="assets/sprites.js?v=v1"></script>
+<script src="assets/scenes.js?v=v1"></script>
+<script src="assets/app.js?v=v1"></script>
+<script src="assets/admin.js?v=v1"></script>
+</body>
+</html>
