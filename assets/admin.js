@@ -363,6 +363,7 @@
     if (A.token) {
       AF.admin('dashboard', undefined, A.token).then((d) => {
         A.data = d;
+        showCommander();
       }).catch(() => { A.token = null; sessionStorage.removeItem('af_cmd_token'); });
     }
   }
