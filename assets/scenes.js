@@ -92,18 +92,20 @@
     const base = Math.max(1, Math.round(h * 0.07));
     r(c, x, y + h - base, s, base, gold);
 
-    // 흰 활공기 — 날개는 삼각형 밖으로 살짝 뻗는다
+    // 흰 활공기 — 날개는 삼각형 밖으로 살짝 뻗는다 (작은 크기는 1px 덜어 실루엣을 살린다)
+    const small = s < 20;
     const ry = y + Math.round(h * 0.46);
-    const wing = Math.max(2, Math.round(s * 0.50));
+    const halfW = Math.round(((ry - y + 1) / h) * s / 2);
+    const wing = small ? halfW + Math.max(2, Math.round(s * 0.12)) : Math.max(2, Math.round(s * 0.50));
     r(c, Math.round(cx - wing), ry, wing * 2 + 1, 1, white);
-    r(c, Math.round(cx - wing) + 1, ry + 1, wing * 2 - 1, 1, white);
+    if (!small) r(c, Math.round(cx - wing) + 1, ry + 1, wing * 2 - 1, 1, white);
     r(c, Math.round(cx) - 2, ry - 1, 5, 1, white);
     r(c, Math.round(cx) - 1, ry - 2, 3, 1, white);
-    const body = Math.max(2, Math.round(s * 0.13));
-    const by = ry + 2;
+    const body = small ? Math.max(2, Math.round(s * 0.10)) : Math.max(2, Math.round(s * 0.13));
+    const by = ry + 1;
     const bh = Math.max(2, (y + h - base - 1) - by);
     r(c, Math.round(cx - body / 2), by, body + 1, bh, white);
-    r(c, Math.round(cx) - body - 1, y + h - base - 1, body * 2 + 3, 1, white);
+    if (!small) r(c, Math.round(cx) - body - 1, y + h - base - 1, body * 2 + 3, 1, white);
   }
 
   // 교표 깃발 — 먹색 깃면 위에 교표를 여백 있게 앉힌다
@@ -356,8 +358,8 @@
     flagKR(c, 155, 43, 22, 15);
     r(c, 155, 43, 22, 1, '#c9ced6');
     // 학교 교표기 (영천전자고)
-    flagSchool(c, 155, 61, 22, 16);
-    r(c, 155, 61, 22, 1, '#c9ced6');
+    flagSchool(c, 155, 60, 26, 18);
+    r(c, 155, 60, 26, 1, '#c9ced6');
 
     // 조명탑
     [56, 262].forEach((x) => {
@@ -798,7 +800,7 @@
       text3(c, 'ROKAF', 112, 54, '#e8c766', 1);
     } else if (deco === 'af_flag') {
       r(c, 138, 70, 2, 66, '#b8a276');
-      flagSchool(c, 140, 70, 22, 14);
+      flagSchool(c, 140, 68, 24, 16);
       r(c, 136, 134, 10, 4, '#7a5a38');
     } else if (deco === 'trophy') {
       r(c, 110, 82, 8, 3, '#e8c766'); r(c, 112, 85, 4, 5, '#c9a227');
