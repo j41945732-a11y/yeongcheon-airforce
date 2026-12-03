@@ -93,7 +93,11 @@
     else renderDashboard();
     if (A.timer) clearInterval(A.timer);
     A.timer = setInterval(() => {
-      if (window.AFS.view === 'commander' && !document.hidden) loadDashboard(true);
+      if (window.AFS.view !== 'commander' || document.hidden) return;
+      if (A.tab !== 'students') return;           // 입력 중인 폼을 지우지 않는다
+      const ae = document.activeElement;
+      if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+      loadDashboard(true);
     }, 25000);
   }
 
