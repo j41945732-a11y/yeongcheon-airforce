@@ -1035,6 +1035,7 @@
   /* ══════════════════════ BOOT ══════════════════════ */
   async function boot() {
     initAuth();
+    if (window.AFAdmin) window.AFAdmin.boot();
     requestAnimationFrame(drawFrame);
     if (S.token) {
       AF.token = S.token;
@@ -1049,7 +1050,6 @@
     }
     S.view = 'auth';
     $('auth').hidden = false;
-    window.AFAdmin.boot();
   }
 
   window.AFGame = { refresh, openSheet, closeModal, doMove, logout, enterGame };

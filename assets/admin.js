@@ -152,7 +152,7 @@
           <div class="tiny">행을 누르면 상세 능력치·개별 로그가 열립니다</div>
         </div>
       </div>
-      <div class="cmd-sec" style="overflow:auto">
+      <div class="cmd-sec" style="overflow:auto;margin-bottom:10px">
         <table class="cmd-table">
           <thead><tr><th>닉네임</th><th>아이디</th><th>계급</th><th>LV</th><th>능력치</th><th>자금</th><th>구역</th><th>접속</th><th>활동</th></tr></thead>
           <tbody>${students.map(s => `<tr data-user="${esc(s.username)}">
@@ -161,6 +161,22 @@
             <td>${s.online ? '<span class="dot"></span>' : '<span class="dot off"></span>'}</td><td>${fmt(s.total_actions)}</td></tr>`).join('') ||
             '<tr><td colspan="9" class="tiny">아직 가입한 학생이 없습니다.</td></tr>'}</tbody>
         </table>
+      </div>
+      <div class="two-col">
+        <div class="cmd-sec">
+          <h3>최근 부대 활동 로그</h3>
+          <div style="max-height:200px;overflow:auto">${(d.logs || []).slice(0, 18).map(l => `<div class="cmd-log"><time>${UI().timeAgo(l.created_at)}</time>${esc(l.nickname || '부대')} · ${esc(l.message)}</div>`).join('') || '<p class="tiny">로그가 없습니다.</p>'}</div>
+        </div>
+        <div class="cmd-sec">
+          <h3>부대 활동 상태</h3>
+          <div class="kv"><span>모드</span><b>${esc((MODES.find(m => m.id === (d.unit_activity || {}).mode) || MODES[0]).name)}</b></div>
+          <div class="kv"><span>종료</span><b>${(d.unit_activity || {}).until_at ? UI().timeAgo((d.unit_activity || {}).until_at) + '까지' : '계속'}</b></div>
+          <div class="kv"><span>메시지</span><b>${esc((d.unit_activity || {}).message || '—')}</b></div>
+          <div class="hr"></div>
+          <div class="kv"><span>오늘 활동</span><b>${fmt(d.stats.today_actions)}회</b></div>
+          <div class="kv"><span>오늘 진급</span><b>${fmt(d.stats.promotions_today)}명</b></div>
+          <div class="kv"><span>부대 평균 계급</span><b>${fmt(d.stats.avg_rank)}</b></div>
+        </div>
       </div>`;
     host.querySelectorAll('tr[data-user]').forEach(tr => {
       tr.onclick = () => openStudent(tr.dataset.user);
