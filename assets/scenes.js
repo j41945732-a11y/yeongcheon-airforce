@@ -862,11 +862,12 @@
         ctx.fillRect(63 + i * 4 + ph * 3, 82 - ph * 8, 2, 1);
       }
     } else if (zone === 'parade') {
-      // 국기 펄럭임
-      const w = Math.sin(t / 220) * 2;
-      ctx.fillStyle = '#f2f2ee'; ctx.fillRect(157, 44, 18, 13);
-      ctx.fillStyle = '#c0392b'; ctx.fillRect(159, 47, 7 + w, 6);
-      ctx.fillStyle = '#2c4a8a'; ctx.fillRect(166, 47, 7 + w, 6);
+      // 국기 펄럭임 — 깃면 위에 옅은 하이라이트만 흔든다(그림을 덮지 않는다)
+      const ph = Math.sin(t / 260);
+      ctx.fillStyle = 'rgba(255,255,255,.16)';
+      ctx.fillRect(156 + (ph > 0 ? 0 : 1), 45, 20, 1);
+      ctx.fillStyle = 'rgba(0,0,0,.10)';
+      ctx.fillRect(156, 56 + (ph > 0 ? 0 : 1), 20, 1);
     } else if (zone === 'training') {
       const a = (t / 2400) % 1;
       ctx.fillStyle = `rgba(255,255,255,${0.4 * (1 - a)})`;
