@@ -22,6 +22,31 @@
     }
   }
 
+  function drawClock(c, cx, cy, rad) {
+    circ(c, cx, cy, rad, '#2b3542');
+    circ(c, cx, cy, rad - 1, '#eef3f7');
+    circ(c, cx, cy, 1, '#8a97a3');
+    // 10시 10분 바늘
+    for (let i = 0; i < Math.max(2, rad - 3); i++) p(c, cx - Math.round(i * 0.5), cy - i, '#2b3542');
+    for (let i = 0; i < Math.max(2, rad - 2); i++) p(c, cx + Math.round(i * 0.7), cy - Math.round(i * 0.35), '#2b3542');
+  }
+
+  function flagKR(c, x, y, w, h) {
+    r(c, x, y, w, h, '#f5f5ef');
+    const cx = x + Math.round(w / 2), cy = y + Math.round(h / 2);
+    const rad = Math.floor(h / 2) - 1;
+    for (let dy = -rad; dy <= rad; dy++) {
+      const ww = Math.floor(Math.sqrt(rad * rad - dy * dy));
+      c.fillStyle = dy <= 0 ? '#c0392b' : '#2c4a8a';
+      c.fillRect(cx - ww, cy + dy, ww * 2 + 1, 1);
+    }
+    circ(c, cx - 2, cy - 1, 1, '#2c4a8a');
+    circ(c, cx + 2, cy + 1, 1, '#c0392b');
+    // 태극 4괘 (간단 표시)
+    const bars = [[x + 2, y + 2], [x + w - 5, y + 2], [x + 2, y + h - 4], [x + w - 5, y + h - 4]];
+    bars.forEach(([bx, by]) => { r(c, bx, by, 3, 1, '#2b3542'); r(c, bx, by + 2, 3, 1, '#2b3542'); });
+  }
+
   function rng(seed) {
     let s = seed >>> 0;
     return function () {
@@ -195,8 +220,7 @@
     }
 
     // 시계
-    r(c, 156, 20, 20, 20, '#d8dfe6'); r(c, 158, 22, 16, 16, '#eef3f7');
-    r(c, 165, 26, 1, 6, '#2b3542'); r(c, 166, 31, 4, 1, '#2b3542');
+    drawClock(c, 166, 30, 9);
     // 게시판
     r(c, 178, 30, 34, 26, '#6b5a45'); r(c, 180, 32, 30, 22, '#d8d2b8');
     text3(c, 'AF', 186, 36, '#3d8fc4', 2, 2);
@@ -259,9 +283,7 @@
     r(c, 152, 40, 3, 74, '#c9ced6');
     r(c, 147, 112, 13, 4, '#9aa4ae');
     // 태극기
-    r(c, 155, 44, 20, 13, '#f2f2ee');
-    r(c, 158, 47, 14, 7, '#f2f2ee');
-    circ(c, 162, 50, 4, '#c0392b'); circ(c, 166, 50, 4, '#2c4a8a');
+    flagKR(c, 155, 44, 20, 13);
     r(c, 155, 44, 20, 1, '#c9ced6');
     // 공군기
     r(c, 155, 62, 20, 11, '#3d8fc4');
@@ -383,16 +405,16 @@
       const tx = 148 + t * 84;
       r(c, tx, 118, 76, 5, '#a9855a');
       r(c, tx + 4, 123, 4, 12, '#7a5f3c'); r(c, tx + 68, 123, 4, 12, '#7a5f3c');
-      r(c, tx - 4, 108, 80, 6, '#8a6a42');
-      r(c, tx - 4, 114, 80, 3, '#6d5232');
+      r(c, tx - 4, 110, 80, 5, '#8a6a42');
+      r(c, tx - 4, 115, 80, 2, '#6d5232');
       r(c, tx + 2, 136, 72, 5, '#8a6a42');
       // 식판
       for (let i = 0; i < 3; i++) {
-        r(c, tx + 8 + i * 22, 112, 14, 5, '#c9ced6');
-        r(c, tx + 9 + i * 22, 112, 5, 2, '#d9822b');
-        r(c, tx + 15 + i * 22, 112, 5, 2, '#8aa84a');
+        r(c, tx + 8 + i * 22, 113, 14, 5, '#c9ced6');
+        r(c, tx + 9 + i * 22, 113, 5, 2, '#d9822b');
+        r(c, tx + 15 + i * 22, 113, 5, 2, '#8aa84a');
       }
-      r(c, tx + 30, 114, 6, 3, '#e8eef4');
+      r(c, tx + 30, 115, 6, 2, '#e8eef4');
     }
 
     // 조리대 위 냄비
@@ -441,11 +463,11 @@
     // 지도 테이블
     r(c, 214, 100, 86, 40, '#3c4658');
     r(c, 216, 96, 82, 6, '#4a5460');
-    r(c, 222, 88, 68, 12, '#d8d2b8');
-    r(c, 222, 88, 68, 2, '#b8b09a');
+    r(c, 222, 92, 68, 10, '#d8d2b8');
+    r(c, 222, 92, 68, 1, '#b8b09a');
     c.strokeStyle = '#8a5a3a'; c.lineWidth = 1;
-    c.beginPath(); c.moveTo(228, 96); c.lineTo(248, 90); c.lineTo(270, 94); c.lineTo(286, 90); c.stroke();
-    for (let i = 0; i < 3; i++) r(c, 234 + i * 16, 92, 3, 3, '#c0392b');
+    c.beginPath(); c.moveTo(228, 98); c.lineTo(248, 94); c.lineTo(270, 97); c.lineTo(286, 94); c.stroke();
+    for (let i = 0; i < 3; i++) r(c, 234 + i * 16, 95, 3, 3, '#c0392b');
     r(c, 214, 140, 4, 12, '#2a3340'); r(c, 296, 140, 4, 12, '#2a3340');
 
     // 벽 패널 / 케이블
@@ -455,8 +477,7 @@
     text3(c, 'OPS', 240, 60, n ? '#6d8299' : '#8fa8c0', 2);
 
     // 시계
-    r(c, 288, 20, 16, 16, '#d8dfe6'); r(c, 290, 22, 12, 12, '#eef3f7');
-    r(c, 296, 25, 1, 5, '#2b3542');
+    drawClock(c, 296, 28, 7);
 
     if (n) {
       lights.push({ x: 62, y: 50, w: 54, h: 54, c: 'rgba(90,230,160,.22)', glow: 30 });
@@ -558,8 +579,7 @@
     r(c, 88, 66, 2, 8, '#2c3644');
 
     // 벽시계
-    r(c, 150, 20, 16, 16, '#d8dfe6'); r(c, 152, 22, 12, 12, '#eef3f7');
-    r(c, 158, 25, 1, 5, '#2b3542'); r(c, 159, 29, 3, 1, '#2b3542');
+    drawClock(c, 158, 28, 8);
 
     // 소파
     r(c, 36, 104, 78, 14, '#b06a3a');

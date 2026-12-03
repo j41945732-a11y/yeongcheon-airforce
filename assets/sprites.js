@@ -335,7 +335,7 @@
     switch (pose) {
       case 'walk': walk = 1 + (f % 3); break;
       case 'idle': dy = (f === 1 || f === 3) ? -1 : 0; blink = f === 2; break;
-      case 'parade': dy = 0; blink = f === 3; break;
+      case 'parade': walk = 1 + (f % 3); dy = (f === 1 || f === 3) ? -1 : 0; break;
       case 'train':
         armsUp = (f % 2 === 0);
         dy = (f % 2 === 0) ? -1 : 1;

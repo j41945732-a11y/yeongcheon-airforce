@@ -116,7 +116,8 @@
     if (!S.sheet) return;
     const cfg = S.sheet;
     const saved = (modalEl && !$('overlay').hidden) ? (modalEl.querySelector('.m-body') || {}).scrollTop : 0;
-    const { body } = openModal({ title: cfg.title, sub: cfg.sub, size: cfg.size, foot: cfg.foot });
+    const sub = typeof cfg.sub === 'function' ? cfg.sub() : cfg.sub;
+    const { body } = openModal({ title: cfg.title, sub, size: cfg.size, foot: cfg.foot });
     cfg.render(body);
     body.scrollTop = saved || 0;
   }
@@ -538,7 +539,7 @@
             </div>
             <div>
               ${[['stamina', '체력', '💪'], ['mental', '정신력', '🧠'], ['drill', '훈련 숙련도', '🎯'], ['knowledge', '군사지식', '📖'], ['leadership', '리더십', '⭐']]
-                .map(([k, n, i]) => `<div class="stat-row" style="grid-template-columns:74px 1fr 34px;font-size:11.5px">${i} ${n}<span class="bar"><i style="width:${Math.min(100, (ch[k] / cap) * 100)}%"></i></span><b>${ch[k]}</b></div>`).join('')}
+                .map(([k, n, i]) => `<div class="stat-row" style="grid-template-columns:84px 1fr 34px;font-size:11.5px">${i} ${n}<span class="bar"><i style="width:${Math.min(100, (ch[k] / cap) * 100)}%"></i></span><b>${ch[k]}</b></div>`).join('')}
               <div class="hr"></div>
               <div class="kv"><span>능력치 합</span><b>${me.stat_sum} / ${cap * 5}</b></div>
               <div class="kv"><span>계급 상한</span><b>${cap}</b></div>
@@ -716,7 +717,7 @@
 
   function openShopSheet(tab) {
     openSheet({
-      title: '상점 & 내 공간', sub: `${fmt(S.state.me.character.credits)}원 보유`, size: 'wide',
+      title: '상점 & 내 공간', sub: () => `${fmt(S.state.me.character.credits)}원 보유`, size: 'wide',
       render(body) {
         const ch = S.state.me.character;
         const shop = S.state.shop || [];
@@ -759,7 +760,7 @@
               const pool = shop.filter(s => s.slot === slot && (owned.includes(s.id) || s.price === 0));
               return `<div class="seat-slot"><div><span class="tiny">${C.SLOT_LABEL[slot]}</span><br><b>${esc(itemName(cur, slot))}</b></div>
                 <select data-slot="${slot}" style="max-width:180px">${(slot === 'pc' || slot === 'deco') ? `<option value="none">비우기</option>` : ''}
-                ${pool.map(p => `<option value="${p.id}" ${p.id === cur ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>`;
+                ${pool.length ? pool.map(p => `<option value="${p.id}" ${p.id === cur ? 'selected' : ''}>${esc(p.name)}</option>`).join('') : '<option value="" disabled selected>보유 아이템 없음</option>'}</select></div>`;
             }).join('')}</div>
             <div class="hr"></div>
             <button class="btn primary" id="go-room">내 공간 보러 가기 ⌂</button>`;
