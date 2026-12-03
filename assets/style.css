@@ -168,7 +168,7 @@ em{font-style:normal}
 
 .game-main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:10px; padding:10px; min-height:0; width:100%}
 .stage-col{min-width:0; display:flex; flex-direction:column; gap:8px}
-.stage{position:relative; width:100%; aspect-ratio:16/9; margin:0 auto;
+.stage{position:relative; width:100%; aspect-ratio:16/9; flex:none; margin:0 auto;
   background:#050d17; border:3px solid #2a537c; box-shadow:0 0 0 3px #06101c, 0 6px 0 #04101d, 0 0 34px rgba(61,143,196,.12);
   overflow:hidden; align-self:center}
 .stage canvas{position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; display:block}
@@ -351,6 +351,9 @@ em{font-style:normal}
 .mobile-quick .mq-acts button:disabled{opacity:.45}
 .mobile-quick .mq-acts button:active{background:#17395b}
 
+@media (min-width:981px){
+  .stage{height:calc(100dvh - 290px); width:auto; max-width:100%}
+}
 @media (max-width:980px){
   .auth-inner{grid-template-columns:1fr; max-width:520px; gap:20px}
   .mobile-quick{display:flex}
