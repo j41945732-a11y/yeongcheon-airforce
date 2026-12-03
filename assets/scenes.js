@@ -84,7 +84,7 @@
       const innerL = left + ring, innerR = right - ring;
       if (innerR - innerL >= 1) {
         r(c, innerL, y0, innerR - innerL + 1, 1, dark);
-        if (row >= Math.floor(h * 0.25) && innerR - innerL >= 5) {
+        if (s >= 22 && row >= Math.floor(h * 0.25) && innerR - innerL >= 5) {
           p(c, innerL + 1, y0, gold2); p(c, innerR - 1, y0, gold2);
         }
       }
