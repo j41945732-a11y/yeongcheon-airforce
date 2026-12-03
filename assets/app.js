@@ -140,10 +140,10 @@
     ];
     rows.forEach((r) => {
       const row = el('div', 'opt-row');
-      row.innerHTML = `<button class="opt-arrow" data-dir="-1" aria-label="${r.label} 이전">◀</button>
+      row.innerHTML = `<button type="button" class="opt-arrow" data-dir="-1" aria-label="${r.label} 이전">◀</button>
         <span class="opt-k">${r.label}</span>
         <span class="opt-name">${esc(r.names[S.dress[r.key]] || '')}</span>
-        <button class="opt-arrow" data-dir="1" aria-label="${r.label} 다음">▶</button>`;
+        <button type="button" class="opt-arrow" data-dir="1" aria-label="${r.label} 다음">▶</button>`;
       row.querySelectorAll('.opt-arrow').forEach((b) => {
         b.onclick = () => {
           const d = Number(b.dataset.dir);

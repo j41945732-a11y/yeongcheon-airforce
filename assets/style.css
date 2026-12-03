@@ -91,9 +91,9 @@ em{font-style:normal}
 .auth{position:relative; min-height:100vh; min-height:100dvh; padding:clamp(18px,4vw,48px) 16px 40px;
   display:flex; align-items:center; justify-content:center; overflow:hidden}
 .auth-sky{position:absolute; inset:0; z-index:0; overflow:hidden}
-.auth-sky canvas{width:100%; height:100%; object-fit:cover; image-rendering:pixelated; display:block; opacity:.75}
+.auth-sky canvas{width:100%; height:100%; object-fit:cover; image-rendering:pixelated; display:block; opacity:.95}
 .auth-sky-fade{position:absolute; inset:0; background:
-  radial-gradient(120% 80% at 50% 0%, rgba(8,22,39,.25), rgba(8,22,39,.92) 62%, #081627 100%);}
+  radial-gradient(120% 80% at 50% 0%, rgba(8,22,39,.10), rgba(8,22,39,.62) 55%, rgba(8,22,39,.96) 100%);}
 .auth-inner{position:relative; z-index:1; width:100%; max-width:1040px; display:grid;
   grid-template-columns:1.05fr .95fr; gap:clamp(18px,3vw,48px); align-items:center}
 .brand{min-width:0}
@@ -202,7 +202,7 @@ em{font-style:normal}
 .panel .kv b{color:#fff; font-weight:400}
 .rank-head{display:flex; align-items:center; gap:9px; margin-bottom:8px}
 .rank-badge{width:38px; height:38px; flex:0 0 auto; display:grid; place-items:center; background:linear-gradient(180deg,#223c58,#12263d);
-  border:2px solid var(--gold2); color:var(--gold); font-family:var(--font-big); font-size:12px; line-height:1}
+  border:2px solid var(--gold2); color:var(--gold); font-family:var(--font); font-size:10px; line-height:1.05; text-align:center; letter-spacing:-.5px}
 .rank-head .rh-name{font-family:var(--font-big); font-size:15px}
 .rank-head .rh-sub{font-size:10.5px; color:var(--ink3)}
 .xp-line{display:flex; justify-content:space-between; font-size:10px; color:var(--ink3); margin:4px 0 2px}
@@ -212,11 +212,12 @@ em{font-style:normal}
 .news-item{font-size:10.5px; color:var(--ink2); display:flex; gap:6px; line-height:1.35}
 .news-item i{color:var(--gold); font-style:normal; flex:0 0 auto}
 
-.bottom-nav{display:none; position:sticky; bottom:0; z-index:30; background:#0a1a2c; border-top:2px solid var(--line2);
-  padding-bottom:var(--safe-b)}
-.bottom-nav button{flex:1; display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 2px 5px;
-  font-size:10px; color:var(--ink2); border-right:1px solid #10253c}
-.bottom-nav button b{font-size:17px; line-height:1.1; font-weight:400}
+.bottom-nav{display:flex; justify-content:center; gap:6px; position:sticky; bottom:0; z-index:30; background:#0a1a0c00;
+  background:#0a1a2c; border-top:2px solid var(--line2); padding:6px 10px calc(6px + var(--safe-b))}
+.bottom-nav button{flex:0 0 auto; display:flex; flex-direction:row; align-items:center; gap:7px; padding:8px 20px;
+  font-size:12.5px; color:var(--ink2); border:2px solid var(--line); background:#0c2036}
+.bottom-nav button b{font-size:15px; line-height:1; font-weight:400}
+.bottom-nav button:hover{color:#fff; border-color:var(--line2)}
 .bottom-nav button:active{background:#12263d}
 
 /* ══════════════════════ OVERLAY / MODAL ══════════════════════ */
@@ -384,7 +385,9 @@ em{font-style:normal}
   .me-chip{font-size:9px}
   .tag{font-size:9px; padding:0 3px 1px}
   .tag .t-rank{font-size:7px}
-  .bottom-nav{display:flex}
+  .bottom-nav{display:flex; gap:0; padding:0 0 var(--safe-b)}
+  .bottom-nav button{flex:1; flex-direction:column; gap:1px; padding:6px 2px 5px; font-size:10px; border:0; border-right:1px solid #10253c; background:transparent}
+  .bottom-nav button b{font-size:17px}
   .map-row{display:none}
   .stage{margin-bottom:0}
   .game-main{padding:6px 6px 8px}
@@ -406,6 +409,4 @@ em{font-style:normal}
   .hud-sub{display:none}
   .stat-big{grid-template-columns:repeat(3,1fr)}
 }
-@media (min-width:981px){
-  .bottom-nav{display:none}
-}
+
