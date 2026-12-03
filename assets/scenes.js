@@ -106,13 +106,15 @@
     r(c, Math.round(cx) - body - 1, y + h - base - 1, body * 2 + 3, 1, white);
   }
 
-  // 교표 깃발 — 먹색 깃면 + 노란 테두리
-  function flagSchool(c, x, y, w, h) {
-    r(c, x, y, w, h, '#c9b13a');
-    r(c, x + 1, y + 1, w - 2, h - 2, '#1a1d22');
-    const s = Math.max(8, Math.min(w - 4, Math.round((h - 2) / 0.84)));
+  // 교표 깃발 — 먹색 깃면 위에 교표를 여백 있게 앉힌다
+  function flagSchool(c, x, y, w, h, opt) {
+    opt = opt || {};
+    r(c, x, y, w, h, opt.edge || '#101318');
+    r(c, x + 1, y + 1, w - 2, h - 2, opt.field || '#1a1d22');
+    const s = Math.max(8, Math.min(w - 6, Math.round((h - 5) / 0.84)));
     emblem(c, x + Math.round((w - s) / 2), y + Math.round((h - Math.round(s * 0.84)) / 2), s);
     r(c, x, y, 1, h, '#e8eef4');
+    r(c, x + 1, y + h - 1, w - 1, 1, 'rgba(0,0,0,.35)');
   }
 
   function rng(seed) {
