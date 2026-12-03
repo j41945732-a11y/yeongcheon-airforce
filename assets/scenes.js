@@ -32,19 +32,25 @@
   }
 
   function flagKR(c, x, y, w, h) {
-    r(c, x, y, w, h, '#f5f5ef');
+    r(c, x, y, w, h, '#f6f6f0');
     const cx = x + Math.round(w / 2), cy = y + Math.round(h / 2);
-    const rad = Math.floor(h / 2) - 1;
+    const rad = Math.max(4, Math.floor(h / 2) - 2);
+    // 위(빨강) / 아래(파랑) 반원
     for (let dy = -rad; dy <= rad; dy++) {
       const ww = Math.floor(Math.sqrt(rad * rad - dy * dy));
       c.fillStyle = dy <= 0 ? '#c0392b' : '#2c4a8a';
       c.fillRect(cx - ww, cy + dy, ww * 2 + 1, 1);
     }
-    circ(c, cx - 2, cy - 1, 1, '#2c4a8a');
-    circ(c, cx + 2, cy + 1, 1, '#c0392b');
-    // 태극 4괘 (간단 표시)
+    // 태극의 S자 맞물림
+    const bump = Math.max(1, Math.round(rad / 2));
+    circ(c, cx - bump, cy, bump, '#2c4a8a');
+    circ(c, cx + bump, cy, bump, '#c0392b');
+    // 4괘
     const bars = [[x + 2, y + 2], [x + w - 5, y + 2], [x + 2, y + h - 4], [x + w - 5, y + h - 4]];
-    bars.forEach(([bx, by]) => { r(c, bx, by, 3, 1, '#2b3542'); r(c, bx, by + 2, 3, 1, '#2b3542'); });
+    bars.forEach(([bx, by]) => {
+      r(c, bx, by, 3, 1, '#2f3542');
+      r(c, bx, by + 2, 3, 1, '#2f3542');
+    });
   }
 
   function rng(seed) {
@@ -283,8 +289,8 @@
     r(c, 152, 40, 3, 74, '#c9ced6');
     r(c, 147, 112, 13, 4, '#9aa4ae');
     // 태극기
-    flagKR(c, 155, 44, 20, 13);
-    r(c, 155, 44, 20, 1, '#c9ced6');
+    flagKR(c, 155, 43, 22, 15);
+    r(c, 155, 43, 22, 1, '#c9ced6');
     // 공군기
     r(c, 155, 62, 20, 11, '#3d8fc4');
     circ(c, 165, 67, 4, '#e8eef4'); circ(c, 165, 67, 2, '#2c4a8a');
