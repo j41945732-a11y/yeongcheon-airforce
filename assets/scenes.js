@@ -807,7 +807,7 @@
       r(c, 108, 90, 12, 3, '#8a6c22');
       if (n) lights.push({ x: 114, y: 82, w: 18, h: 12, c: 'rgba(255,226,150,.35)', glow: 12 });
     } else if (deco === 'neon_sign') {
-      text3(c, 'AF', 176, 26, n ? '#ff6ac8' : '#d84a9a', 4, 2);
+      text3(c, 'YC', 176, 26, n ? '#ff6ac8' : '#d84a9a', 4, 2);
       r(c, 172, 46, 40, 2, n ? '#ff6ac8' : '#d84a9a');
       lights.push({ x: 196, y: 32, w: 60, h: 26, c: 'rgba(255,120,200,.25)', glow: 26 });
     }
