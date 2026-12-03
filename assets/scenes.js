@@ -65,6 +65,56 @@
     });
   }
 
+  /* ── 학교 교표(영천전자고) — 노란 삼각 테두리 + 흰 활공기 픽셀판 ──
+     s = 폭(px). 어두운 배경에서도 노란 테두리가 살아나도록 안쪽은 먹색으로 채운다. */
+  function emblem(c, x, y, s, opt) {
+    opt = opt || {};
+    const gold = opt.gold || '#f0e04a';
+    const gold2 = opt.gold2 || '#cdba34';
+    const dark = opt.dark || '#22242a';
+    const white = opt.white || '#f2f5f8';
+    const h = Math.max(6, Math.round(s * 0.84));
+    const cx = x + s / 2;
+    const ring = Math.max(1, Math.round(s * 0.10));
+    for (let row = 0; row < h; row++) {
+      const half = Math.max(1, Math.round(((row + 1) / h) * s / 2));
+      const y0 = y + row;
+      const left = Math.round(cx - half), right = Math.round(cx + half);
+      r(c, left, y0, right - left + 1, 1, gold);
+      const innerL = left + ring, innerR = right - ring;
+      if (innerR - innerL >= 1) {
+        r(c, innerL, y0, innerR - innerL + 1, 1, dark);
+        if (row >= Math.floor(h * 0.25) && innerR - innerL >= 5) {
+          p(c, innerL + 1, y0, gold2); p(c, innerR - 1, y0, gold2);
+        }
+      }
+    }
+    const base = Math.max(1, Math.round(h * 0.07));
+    r(c, x, y + h - base, s, base, gold);
+
+    // 흰 활공기 — 날개는 삼각형 밖으로 살짝 뻗는다
+    const ry = y + Math.round(h * 0.46);
+    const wing = Math.max(2, Math.round(s * 0.50));
+    r(c, Math.round(cx - wing), ry, wing * 2 + 1, 1, white);
+    r(c, Math.round(cx - wing) + 1, ry + 1, wing * 2 - 1, 1, white);
+    r(c, Math.round(cx) - 2, ry - 1, 5, 1, white);
+    r(c, Math.round(cx) - 1, ry - 2, 3, 1, white);
+    const body = Math.max(2, Math.round(s * 0.13));
+    const by = ry + 2;
+    const bh = Math.max(2, (y + h - base - 1) - by);
+    r(c, Math.round(cx - body / 2), by, body + 1, bh, white);
+    r(c, Math.round(cx) - body - 1, y + h - base - 1, body * 2 + 3, 1, white);
+  }
+
+  // 교표 깃발 — 먹색 깃면 + 노란 테두리
+  function flagSchool(c, x, y, w, h) {
+    r(c, x, y, w, h, '#c9b13a');
+    r(c, x + 1, y + 1, w - 2, h - 2, '#1a1d22');
+    const s = Math.max(8, Math.min(w - 4, Math.round((h - 2) / 0.84)));
+    emblem(c, x + Math.round((w - s) / 2), y + Math.round((h - Math.round(s * 0.84)) / 2), s);
+    r(c, x, y, 1, h, '#e8eef4');
+  }
+
   function rng(seed) {
     let s = seed >>> 0;
     return function () {
@@ -241,7 +291,7 @@
     drawClock(c, 166, 30, 9);
     // 게시판
     r(c, 178, 30, 34, 26, '#6b5a45'); r(c, 180, 32, 30, 22, '#d8d2b8');
-    text3(c, 'AF', 186, 36, '#3d8fc4', 2, 2);
+    emblem(c, 186, 34, 14);
     r(c, 186, 47, 18, 1, '#8a8378'); r(c, 186, 50, 12, 1, '#8a8378');
 
     // 바닥 매트
@@ -274,7 +324,7 @@
     r(c, 182, 60, 120, 8, '#7a848f');
     r(c, 196, 88, 92, 28, n ? '#1e2836' : '#3a4452');
     for (let i = 0; i < 5; i++) r(c, 200 + i * 18, 88, 1, 28, n ? '#2c3646' : '#4a5460');
-    text3(c, 'AF', 226, 70, n ? '#7fa8c8' : '#e8eef4', 2);
+    emblem(c, 226, 70, 18);
 
     // 관제탑
     r(c, 84, 60, 26, 52, n ? '#2c3646' : '#5a6472');
@@ -303,10 +353,9 @@
     // 태극기
     flagKR(c, 155, 43, 22, 15);
     r(c, 155, 43, 22, 1, '#c9ced6');
-    // 공군기
-    r(c, 155, 62, 20, 11, '#3d8fc4');
-    circ(c, 165, 67, 4, '#e8eef4'); circ(c, 165, 67, 2, '#2c4a8a');
-    r(c, 155, 62, 20, 1, '#7fc4e8');
+    // 학교 교표기 (영천전자고)
+    flagSchool(c, 155, 61, 22, 16);
+    r(c, 155, 61, 22, 1, '#c9ced6');
 
     // 조명탑
     [56, 262].forEach((x) => {
@@ -527,6 +576,7 @@
     r(c, 20, 20, 70, 62, '#2b2419');
     r(c, 23, 23, 64, 56, n ? '#1e2a26' : '#2e3a36');
     text3(c, 'UNIT', 28, 27, '#e8c766', 1);
+    emblem(c, 68, 25, 14);
     for (let i = 0; i < 4; i++) {
       r(c, 28, 38 + i * 9, 46, 3, '#1a2420');
       r(c, 28, 38 + i * 9, 12 + i * 11, 3, i === 0 ? '#57c98a' : i === 1 ? '#7fc4e8' : '#e8c766');
@@ -746,8 +796,7 @@
       text3(c, 'ROKAF', 112, 54, '#e8c766', 1);
     } else if (deco === 'af_flag') {
       r(c, 138, 70, 2, 66, '#b8a276');
-      r(c, 140, 70, 20, 12, '#3d8fc4');
-      circ(c, 150, 76, 4, '#e8eef4'); circ(c, 150, 76, 2, '#2c4a8a');
+      flagSchool(c, 140, 70, 22, 14);
       r(c, 136, 134, 10, 4, '#7a5a38');
     } else if (deco === 'trophy') {
       r(c, 110, 82, 8, 3, '#e8c766'); r(c, 112, 85, 4, 5, '#c9a227');
