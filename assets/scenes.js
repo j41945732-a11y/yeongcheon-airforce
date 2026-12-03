@@ -31,20 +31,29 @@
     for (let i = 0; i < Math.max(2, rad - 2); i++) p(c, cx + Math.round(i * 0.7), cy - Math.round(i * 0.35), '#2b3542');
   }
 
+  // 태극 문양 (9×9 명시 패턴 — 픽셀 단위에서도 확실히 읽히도록)
+  const TAE = [
+    '..RRRRR..',
+    '.RRRRRRR.',
+    'RRRRRRRRR',
+    'RRRRRRBBB',
+    'BBBRRRBBB',
+    'BBBRRRRRR',
+    'BBBBBBBBB',
+    '.BBBBBBB.',
+    '..BBBBB..',
+  ];
+
   function flagKR(c, x, y, w, h) {
     r(c, x, y, w, h, '#f6f6f0');
-    const cx = x + Math.round(w / 2), cy = y + Math.round(h / 2);
-    const rad = Math.max(4, Math.floor(h / 2) - 2);
-    // 위(빨강) / 아래(파랑) 반원
-    for (let dy = -rad; dy <= rad; dy++) {
-      const ww = Math.floor(Math.sqrt(rad * rad - dy * dy));
-      c.fillStyle = dy <= 0 ? '#c0392b' : '#2c4a8a';
-      c.fillRect(cx - ww, cy + dy, ww * 2 + 1, 1);
-    }
-    // 태극의 S자 맞물림
-    const bump = Math.max(1, Math.round(rad / 2));
-    circ(c, cx - bump, cy, bump, '#2c4a8a');
-    circ(c, cx + bump, cy, bump, '#c0392b');
+    const tx = x + Math.round((w - 9) / 2), ty = y + Math.round((h - 9) / 2);
+    TAE.forEach((row, ry) => {
+      for (let rx = 0; rx < row.length; rx++) {
+        const ch = row[rx];
+        if (ch === 'R') p(c, tx + rx, ty + ry, '#cd2e3a');
+        else if (ch === 'B') p(c, tx + rx, ty + ry, '#0047a0');
+      }
+    });
     // 4괘
     const bars = [[x + 2, y + 2], [x + w - 5, y + 2], [x + 2, y + h - 4], [x + w - 5, y + h - 4]];
     bars.forEach(([bx, by]) => {
