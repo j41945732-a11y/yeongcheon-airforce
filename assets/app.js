@@ -87,6 +87,7 @@
   /* ── 모달 ─────────────────────────────────────────── */
   let overlayEl, modalEl, escBound = false;
   function openModal(cfg) {
+    if (!cfg.keepSheet) S.sheet = null;
     overlayEl = $('overlay'); modalEl = $('modal');
     modalEl.className = 'modal' + (cfg.size ? ' ' + cfg.size : '');
     modalEl.innerHTML =
@@ -117,7 +118,8 @@
     const cfg = S.sheet;
     const saved = (modalEl && !$('overlay').hidden) ? (modalEl.querySelector('.m-body') || {}).scrollTop : 0;
     const sub = typeof cfg.sub === 'function' ? cfg.sub() : cfg.sub;
-    const { body } = openModal({ title: cfg.title, sub, size: cfg.size, foot: cfg.foot });
+    const keep = !!S.sheet;
+    const { body } = openModal({ title: cfg.title, sub, size: cfg.size, foot: cfg.foot, keepSheet: keep });
     cfg.render(body);
     body.scrollTop = saved || 0;
   }
