@@ -57,8 +57,15 @@
     } else t = Date.parse(iso);
     if (isNaN(t)) return '';
     const diff = (Date.now() + S.serverOffset - t) / 1000;
+    if (diff < 0) {
+      const f = -diff;
+      if (f < 60) return '곧';
+      if (f < 3600) return Math.ceil(f / 60) + '분 후';
+      if (f < 86400) return Math.ceil(f / 3600) + '시간 후';
+      return Math.ceil(f / 86400) + '일 후';
+    }
     if (diff < 45) return '방금';
-    if (diff < 3600) return Math.floor(diff / 60) + '분 전';
+    if (diff < 3600) return Math.max(1, Math.floor(diff / 60)) + '분 전';
     if (diff < 86400) return Math.floor(diff / 3600) + '시간 전';
     return Math.floor(diff / 86400) + '일 전';
   }
@@ -939,14 +946,24 @@
     }).sort((a, b) => (b.r.is_me ? 1 : 0) - (a.r.is_me ? 1 : 0));
 
     const placed = [];
+    const used = [];
     list.forEach((p) => {
       const key = p.pose;
       buckets[key] = buckets[key] || 0;
       const spots = spotsFor(S.zone, key);
-      const idx = Math.min(buckets[key], spots.length - 1);
+      const idx = buckets[key];
       buckets[key]++;
-      let sp = spots[idx];
-      if (S.zone === 'personal' && p.r.is_me) sp = spots[0];
+      let sp = null;
+      for (let k = 0; k < spots.length; k++) {
+        const cand = spots[(idx + k) % spots.length];
+        if (!used.some(u => Math.abs(u.x - cand.x) < 12 && Math.abs(u.y - cand.y) < 7)) { sp = cand; break; }
+      }
+      if (!sp) {
+        const base = spots[idx % spots.length];
+        sp = { x: Math.min(302, Math.max(18, base.x + ((idx % 5) - 2) * 15)), y: base.y + (idx % 2) * 7 };
+      }
+      used.push(sp);
+      if (S.zone === 'personal' && p.r.is_me) { sp = spots[0]; }
       placed.push({ ...p, x: sp.x, y: sp.y });
     });
 
